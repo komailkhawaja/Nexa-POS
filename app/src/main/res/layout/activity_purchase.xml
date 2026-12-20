@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/NexaScreenRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/purchaseToolbar"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:layout_alignParentTop="true"
+        android:background="@color/nexa_forest"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/toolbar_side_padding"
+        android:paddingEnd="@dimen/toolbar_side_padding">
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:clickable="true"
+            android:contentDescription="@string/back_content_description"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/back_arrow"
+            android:textColor="@color/nexa_white"
+            android:textSize="@dimen/text_title" />
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:layout_weight="1"
+            android:orientation="vertical">
+            <TextView
+                style="@style/NexaToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/purchase_screen_title" />
+            <TextView
+                style="@style/NexaToolbarSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/purchase_screen_subtitle" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCompletePurchase"
+        style="@style/NexaButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="@dimen/screen_horizontal_padding"
+        android:layout_marginEnd="@dimen/screen_horizontal_padding"
+        android:layout_marginBottom="@dimen/bottom_action_padding"
+        android:text="@string/complete_purchase" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardPurchaseTotal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/btnCompletePurchase"
+        android:layout_marginStart="@dimen/screen_horizontal_padding"
+        android:layout_marginEnd="@dimen/screen_horizontal_padding"
+        android:layout_marginBottom="@dimen/space_8"
+        app:cardBackgroundColor="@color/nexa_forest"
+        app:cardCornerRadius="@dimen/card_corner_radius"
+        app:cardElevation="@dimen/card_elevation">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/card_padding">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/total_label"
+                android:textColor="@color/nexa_header_soft"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvPurchaseTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/zero_currency"
+                android:textColor="@color/nexa_white"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/cardPurchaseTotal"
+        android:layout_below="@id/purchaseToolbar"
+        android:fillViewport="false">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/screen_horizontal_padding"
+            android:paddingTop="@dimen/screen_vertical_padding"
+            android:paddingEnd="@dimen/screen_horizontal_padding"
+            android:paddingBottom="@dimen/space_12">
+            <com.google.android.material.card.MaterialCardView
+                style="@style/NexaCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/card_padding">
+                    <TextView
+                        style="@style/NexaFieldLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/purchase_product_label" />
+                    <Spinner
+                        android:id="@+id/spPurchaseProduct"
+                        android:layout_width="match_parent"
+                        android:layout_height="@dimen/button_height"
+                        android:contentDescription="@string/purchase_product_label"
+                        android:paddingStart="@dimen/space_8"
+                        android:paddingEnd="@dimen/space_8" />
+                    <TextView
+                        android:id="@+id/tvPurchaseStock"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:textColor="@color/nexa_text_muted"
+                        android:textSize="@dimen/text_caption" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/NexaInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/field_spacing"
+                        android:hint="@string/purchase_quantity_hint">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPurchaseQuantity"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                    <com.google.android.material.textfield.TextInputLayout
+                        style="@style/NexaInput"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/field_spacing"
+                        android:hint="@string/purchase_price_hint"
+                        app:prefixText="@string/currency_prefix">
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etPurchasePrice"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="numberDecimal"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        style="@style/NexaFieldLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/field_spacing"
+                        android:text="@string/purchase_payment_status" />
+                    <ToggleButton
+                        android:id="@+id/togglePaymentStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_4"
+                        android:checked="true"
+                        android:backgroundTint="@color/nexa_surface_green"
+                        android:textOff="@string/payment_status_unpaid"
+                        android:textOn="@string/payment_status_paid"
+                        android:textColor="@color/nexa_forest"
+                        android:textSize="@dimen/text_button" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</RelativeLayout>

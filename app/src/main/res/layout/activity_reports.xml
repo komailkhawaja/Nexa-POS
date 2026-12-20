@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/NexaScreenRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/toolbar_height"
+        android:background="@color/nexa_forest"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/toolbar_side_padding"
+        android:paddingEnd="@dimen/toolbar_side_padding">
+        <TextView
+            android:id="@+id/btnBack"
+            android:layout_width="@dimen/touch_target"
+            android:layout_height="@dimen/touch_target"
+            android:clickable="true"
+            android:contentDescription="@string/back_content_description"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="@string/back_arrow"
+            android:textColor="@color/nexa_white"
+            android:textSize="@dimen/text_title" />
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_8"
+            android:orientation="vertical">
+            <TextView
+                style="@style/NexaToolbarTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/reports_screen_title" />
+            <TextView
+                style="@style/NexaToolbarSubtitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/reports_subtitle" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/NexaCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_horizontal_padding"
+        android:layout_marginTop="@dimen/screen_vertical_padding"
+        android:layout_marginEnd="@dimen/screen_horizontal_padding">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/card_padding">
+            <TextView
+                style="@style/NexaFieldLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/report_type_label" />
+            <Spinner
+                android:id="@+id/spReportType"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/button_height"
+                android:contentDescription="@string/report_type_label"
+                android:entries="@array/report_types"
+                android:paddingStart="@dimen/space_8"
+                android:paddingEnd="@dimen/space_8" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/NexaCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_horizontal_padding"
+        android:layout_marginTop="@dimen/space_10"
+        android:layout_marginEnd="@dimen/screen_horizontal_padding"
+        app:cardBackgroundColor="@color/nexa_forest">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/card_padding">
+            <TextView
+                android:id="@+id/tvReportTotalLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/report_sales_total"
+                android:textColor="@color/nexa_header_soft"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvReportTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/zero_currency"
+                android:textColor="@color/nexa_white"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/list_header_height"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingEnd="@dimen/screen_horizontal_padding"
+        android:text="@string/report_list_label"
+        android:textColor="@color/nexa_text"
+        android:textSize="@dimen/text_section_title"
+        android:textStyle="bold" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingEnd="@dimen/screen_horizontal_padding">
+        <ListView
+            android:id="@+id/lvReportRows"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/nexa_line"
+            android:dividerHeight="@dimen/list_divider_height" />
+        <TextView
+            android:id="@+id/tvEmptyReports"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="@dimen/space_24"
+            android:text="@string/reports_empty"
+            android:textColor="@color/nexa_text_muted"
+            android:textSize="@dimen/text_body" />
+    </FrameLayout>
+</LinearLayout>

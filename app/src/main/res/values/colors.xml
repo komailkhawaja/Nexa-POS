@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="nexa_forest_dark">#12342B</color>
+    <color name="nexa_forest">#173D32</color>
+    <color name="nexa_cream">#F7F4ED</color>
+    <color name="nexa_surface">#FFFCF6</color>
+    <color name="nexa_surface_green">#E8F0E8</color>
+    <color name="nexa_text">#24372F</color>
+    <color name="nexa_text_muted">#718076</color>
+    <color name="nexa_text_soft">#899187</color>
+    <color name="nexa_terracotta">#D87950</color>
+    <color name="nexa_amber">#E9BD7E</color>
+    <color name="nexa_chart_green">#94B3A0</color>
+    <color name="nexa_header_soft">#C9D8CC</color>
+    <color name="nexa_line">#E7E0D4</color>
+    <color name="nexa_danger">#B5483A</color>
+    <color name="nexa_warning_bg">#F4E7DA</color>
+    <color name="nexa_white">#FFFAF3</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

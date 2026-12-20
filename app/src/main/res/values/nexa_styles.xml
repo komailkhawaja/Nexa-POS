@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="NexaScreenRoot">
+        <item name="android:background">@color/nexa_cream</item>
+    </style>
+
+    <style name="NexaCard" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/nexa_surface</item>
+        <item name="cardCornerRadius">@dimen/card_corner_radius</item>
+        <item name="cardElevation">@dimen/card_elevation</item>
+        <item name="strokeColor">@color/nexa_line</item>
+        <item name="strokeWidth">@dimen/card_stroke_width</item>
+    </style>
+
+    <style name="NexaInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusTopEnd">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusBottomStart">@dimen/input_corner_radius</item>
+        <item name="boxCornerRadiusBottomEnd">@dimen/input_corner_radius</item>
+        <item name="boxStrokeColor">@color/nexa_forest</item>
+        <item name="hintTextColor">@color/nexa_text_muted</item>
+    </style>
+
+    <style name="NexaButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/nexa_forest</item>
+        <item name="cornerRadius">@dimen/button_corner_radius</item>
+        <item name="android:minHeight">@dimen/button_height</item>
+        <item name="android:textSize">@dimen/text_button</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">@color/nexa_white</item>
+        <item name="android:insetTop">@dimen/zero</item>
+        <item name="android:insetBottom">@dimen/zero</item>
+    </style>
+
+    <style name="NexaButton.Secondary" parent="NexaButton">
+        <item name="backgroundTint">@color/nexa_surface_green</item>
+        <item name="android:textColor">@color/nexa_forest</item>
+        <item name="strokeColor">@color/nexa_line</item>
+        <item name="strokeWidth">@dimen/card_stroke_width</item>
+    </style>
+
+    <style name="NexaButton.Accent" parent="NexaButton">
+        <item name="backgroundTint">@color/nexa_terracotta</item>
+    </style>
+
+    <style name="NexaToolbarTitle">
+        <item name="android:textColor">@color/nexa_white</item>
+        <item name="android:textSize">@dimen/text_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NexaToolbarSubtitle">
+        <item name="android:textColor">@color/nexa_header_soft</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+    </style>
+
+    <style name="NexaSectionTitle">
+        <item name="android:textColor">@color/nexa_text</item>
+        <item name="android:textSize">@dimen/text_section_title</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="NexaFieldLabel">
+        <item name="android:textColor">@color/nexa_text_muted</item>
+        <item name="android:textSize">@dimen/text_caption</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
+
+
+
+
+
+
+
+
+
+
+
+

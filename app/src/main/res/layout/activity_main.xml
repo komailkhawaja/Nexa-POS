@@ -1,0 +1,643 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/nexa_cream"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingBottom="@dimen/space_16">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/nexa_forest"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/space_24"
+            android:paddingTop="@dimen/space_24"
+            android:paddingEnd="@dimen/space_24"
+            android:paddingBottom="@dimen/space_28">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:layout_width="@dimen/touch_target"
+                    android:layout_height="@dimen/touch_target"
+                    android:background="@color/nexa_amber"
+                    android:contentDescription="@string/dashboard_brand"
+                    android:padding="@dimen/space_10"
+                    android:src="@drawable/ic_sale"
+                    android:tint="@color/nexa_forest" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        style="@style/NexaToolbarTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/dashboard_brand" />
+
+                    <TextView
+                        style="@style/NexaToolbarSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/space_2"
+                        android:text="@string/dashboard_store_label" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvDashboardDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/nexa_white"
+                    android:textSize="@dimen/text_caption" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_22"
+                android:text="@string/dashboard_greeting"
+                android:textColor="@color/nexa_white"
+                android:textSize="@dimen/text_display"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_4"
+                android:text="@string/dashboard_tagline"
+                android:textColor="@color/nexa_header_soft"
+                android:textSize="@dimen/text_body" />
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/space_16"
+            android:layout_marginEnd="@dimen/screen_horizontal_padding"
+            app:cardBackgroundColor="@color/nexa_forest"
+            app:cardCornerRadius="@dimen/card_corner_radius"
+            app:cardElevation="@dimen/card_elevation">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/card_padding">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/dashboard_sales_today"
+                    android:textColor="@color/nexa_header_soft"
+                    android:textSize="@dimen/text_caption"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvTodaySales"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:text="@string/zero_currency"
+                    android:textColor="@color/nexa_white"
+                    android:textSize="@dimen/text_display"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvSalesCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_4"
+                    android:textColor="@color/nexa_header_soft"
+                    android:textSize="@dimen/text_caption" />
+
+                <LinearLayout
+                    android:id="@+id/chartBars"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/dashboard_chart_height"
+                    android:layout_marginTop="@dimen/chart_top_margin"
+                    android:gravity="bottom"
+                    android:orientation="horizontal" />
+
+                <TextView
+                    android:id="@+id/tvChartEmpty"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_6"
+                    android:text="@string/dashboard_chart_empty"
+                    android:textColor="@color/nexa_header_soft"
+                    android:textSize="@dimen/text_caption" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_6"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/dashboard_chart_morning"
+                        android:textColor="@color/nexa_header_soft"
+                        android:textSize="@dimen/chart_label_size" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/dashboard_chart_midday"
+                        android:textColor="@color/nexa_header_soft"
+                        android:textSize="@dimen/chart_label_size" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center"
+                        android:text="@string/dashboard_chart_afternoon"
+                        android:textColor="@color/nexa_header_soft"
+                        android:textSize="@dimen/chart_label_size" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="@string/dashboard_chart_now"
+                        android:textColor="@color/nexa_header_soft"
+                        android:textSize="@dimen/chart_label_size" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/space_12"
+            android:layout_marginEnd="@dimen/screen_horizontal_padding"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDashboardNewSale"
+                style="@style/NexaButton.Accent"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_6"
+                android:layout_weight="1"
+                android:text="@string/dashboard_new_sale" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDashboardNewPurchase"
+                style="@style/NexaButton.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_6"
+                android:layout_weight="1"
+                android:text="@string/dashboard_new_purchase" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/NexaSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:text="@string/dashboard_inventory_summary" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/space_10"
+            android:layout_marginEnd="@dimen/screen_horizontal_padding"
+            android:orientation="horizontal">
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_5"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/dashboard_products"
+                        android:src="@drawable/ic_products"
+                        android:tint="@color/nexa_forest" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvProductsCount"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_stat"
+                            android:textStyle="bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_products"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_5"
+                android:layout_weight="1">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/dashboard_customers"
+                        android:src="@drawable/ic_customers"
+                        android:tint="@color/nexa_terracotta" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvCustomersCount"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_stat"
+                            android:textStyle="bold"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/dashboard_customers"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/NexaCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/space_10"
+            android:layout_marginEnd="@dimen/screen_horizontal_padding">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="@dimen/space_12">
+
+                <ImageView
+                    android:layout_width="@dimen/module_icon_size"
+                    android:layout_height="@dimen/module_icon_size"
+                    android:contentDescription="@string/dashboard_low_stock"
+                    android:src="@drawable/ic_products"
+                    android:tint="@color/nexa_terracotta" />
+
+                <TextView
+                    android:id="@+id/tvLowStockCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_10"
+                    android:layout_weight="1"
+                    android:textColor="@color/nexa_text"
+                    android:textSize="@dimen/text_body"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/stock_warning"
+                    android:textColor="@color/nexa_terracotta"
+                    android:textSize="@dimen/text_caption"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/NexaSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:text="@string/dashboard_shop_activity" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/NexaCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/space_10"
+            android:layout_marginEnd="@dimen/screen_horizontal_padding">
+
+            <TextView
+                android:id="@+id/tvRecentActivity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/touch_target"
+                android:padding="@dimen/card_padding"
+                android:text="@string/no_recent_activity"
+                android:textColor="@color/nexa_text_muted"
+                android:textSize="@dimen/text_body" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            style="@style/NexaSectionTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_horizontal_padding"
+            android:layout_marginTop="@dimen/section_spacing"
+            android:text="@string/dashboard_quick_actions" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/grid_spacing"
+            android:layout_marginTop="@dimen/space_4"
+            android:layout_marginEnd="@dimen/grid_spacing"
+            android:columnCount="2">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardProducts"
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/module_card_height"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/grid_spacing"
+                android:clickable="true"
+                android:contentDescription="@string/module_products"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/dashboard_products"
+                        android:src="@drawable/ic_products"
+                        android:tint="@color/nexa_forest" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/module_products"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_row"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:text="@string/dashboard_manage_inventory"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardCustomers"
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/module_card_height"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/grid_spacing"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/dashboard_customers"
+                        android:src="@drawable/ic_customers"
+                        android:tint="@color/nexa_terracotta" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/module_customers"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_row"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:text="@string/dashboard_customer_records"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardSale"
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/module_card_height"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/grid_spacing"
+                android:clickable="true"
+                android:focusable="true">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/module_sale"
+                        android:src="@drawable/ic_sale"
+                        android:tint="@color/nexa_terracotta" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/module_sale"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_row"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:text="@string/dashboard_new_sale"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardPurchase"
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/module_card_height"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/grid_spacing"
+                android:clickable="true"
+                android:focusable="true">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/module_purchase"
+                        android:src="@drawable/ic_purchase"
+                        android:tint="@color/nexa_forest" />
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_8"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/module_purchase"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_row"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:text="@string/dashboard_restock"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/cardReports"
+                style="@style/NexaCard"
+                android:layout_width="0dp"
+                android:layout_height="@dimen/module_card_height"
+                android:layout_columnSpan="2"
+                android:layout_columnWeight="1"
+                android:layout_margin="@dimen/grid_spacing"
+                android:clickable="true"
+                android:focusable="true">
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="@dimen/space_12">
+                    <ImageView
+                        android:layout_width="@dimen/module_icon_size"
+                        android:layout_height="@dimen/module_icon_size"
+                        android:contentDescription="@string/module_reports"
+                        android:src="@drawable/ic_reports"
+                        android:tint="@color/nexa_forest" />
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/space_10"
+                        android:orientation="vertical">
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/module_reports"
+                            android:textColor="@color/nexa_text"
+                            android:textSize="@dimen/text_row"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/space_2"
+                            android:text="@string/dashboard_reports"
+                            android:textColor="@color/nexa_text_muted"
+                            android:textSize="@dimen/text_caption" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </GridLayout>
+    </LinearLayout>
+</ScrollView>

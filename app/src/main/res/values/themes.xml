@@ -1,0 +1,12 @@
+<resources>
+    <style name="Theme.NexaPOS" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/nexa_forest</item>
+        <item name="colorSecondary">@color/nexa_terracotta</item>
+        <item name="colorSurface">@color/nexa_surface</item>
+        <item name="android:statusBarColor">@color/nexa_forest_dark</item>
+        <item name="android:navigationBarColor">@color/nexa_cream</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowBackground">@color/nexa_cream</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>
