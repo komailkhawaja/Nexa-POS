@@ -179,6 +179,20 @@
         <item quantity="one">%1$d sale today</item>
         <item quantity="other">%1$d sales today</item>
     </plurals>
+    <string name="login_title">Welcome Back</string>
+    <string name="login_subtitle">Sign in to your NexaPOS account</string>
+    <string name="login_username_hint">Username</string>
+    <string name="login_password_hint">Password</string>
+    <string name="login_remember_me">Remember me</string>
+    <string name="login_button">Login</string>
+    <string name="login_clear_button">Clear</string>
+    <string name="login_contact_owner">Contact Owner</string>
+    <string name="login_error_username_empty">Please enter username</string>
+    <string name="login_error_password_short">Password must be at least 6 characters</string>
+    <string name="login_wrong_credentials">Wrong username or password</string>
+    <string name="owner_email">owner@nexapos.com</string>
+    <string name="owner_email_subject">NexaPOS Login Assistance</string>
+    <string name="no_email_app">No email application found</string>
 </resources>
 
 

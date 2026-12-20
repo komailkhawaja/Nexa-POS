@@ -12,16 +12,20 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.NexaPOS">
 
-        <!-- Launcher (Dashboard) -->
+        <!-- Launcher (Login) -->
         <activity
-            android:name=".MainActivity"
+            android:name=".LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Dashboard -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
 
         <activity
             android:name=".ProductsActivity"

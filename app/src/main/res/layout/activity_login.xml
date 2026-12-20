@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ScrollView only keeps the form reachable in landscape / with the keyboard open.
+     The form itself is the vertical LinearLayout inside it. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/NexaScreenRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/loginRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_24"
+        android:paddingTop="@dimen/space_32"
+        android:paddingEnd="@dimen/space_24"
+        android:paddingBottom="@dimen/space_32">
+
+        <TextView
+            android:id="@+id/tvLoginBrand"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/dashboard_brand"
+            android:textColor="@color/nexa_forest"
+            android:textSize="@dimen/text_display"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLoginTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:text="@string/login_title"
+            style="@style/NexaSectionTitle" />
+
+        <TextView
+            android:id="@+id/tvLoginSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_4"
+            android:layout_marginBottom="@dimen/space_24"
+            android:text="@string/login_subtitle"
+            android:textColor="@color/nexa_text_muted"
+            android:textSize="@dimen/text_body" />
+
+        <!-- Username -->
+        <EditText
+            android:id="@+id/etUsername"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_input"
+            android:hint="@string/login_username_hint"
+            android:importantForAutofill="no"
+            android:inputType="text"
+            android:minHeight="@dimen/button_height"
+            android:padding="@dimen/space_14"
+            android:singleLine="true"
+            android:textColor="@color/nexa_text"
+            android:textColorHint="@color/nexa_text_soft"
+            android:textSize="@dimen/text_row" />
+
+        <!-- Password: textPassword hides the characters (shown as dots) -->
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/field_spacing"
+            android:background="@drawable/bg_input"
+            android:hint="@string/login_password_hint"
+            android:importantForAutofill="no"
+            android:inputType="textPassword"
+            android:minHeight="@dimen/button_height"
+            android:padding="@dimen/space_14"
+            android:singleLine="true"
+            android:textColor="@color/nexa_text"
+            android:textColorHint="@color/nexa_text_soft"
+            android:textSize="@dimen/text_row" />
+
+        <CheckBox
+            android:id="@+id/cbRemember"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:minHeight="@dimen/touch_target"
+            android:text="@string/login_remember_me"
+            android:textColor="@color/nexa_text"
+            android:textSize="@dimen/text_body" />
+
+        <!-- Login and Clear side by side -->
+        <LinearLayout
+            android:id="@+id/loginButtonRow"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLogin"
+                style="@style/NexaButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/space_6"
+                android:layout_weight="1"
+                android:text="@string/login_button" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLoginClear"
+                style="@style/NexaButton.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/space_6"
+                android:layout_weight="1"
+                android:text="@string/login_clear_button" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvContactOwner"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="@dimen/space_20"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:minHeight="@dimen/touch_target"
+            android:padding="@dimen/space_8"
+            android:text="@string/login_contact_owner"
+            android:textColor="@color/nexa_terracotta"
+            android:textSize="@dimen/text_body"
+            android:textStyle="bold" />
+    </LinearLayout>
+</ScrollView>
