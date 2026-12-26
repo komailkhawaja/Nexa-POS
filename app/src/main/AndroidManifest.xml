@@ -12,51 +12,76 @@
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.NexaPOS">
 
-        <!-- Launcher (Login) -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="abcdefghijklmnopqrstuvwxyz" />" />
+
+        <!-- Launcher: the login screen opens first -->
         <activity
             android:name=".LoginActivity"
-            android:exported="true">
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Dashboard -->
+        <!-- Dashboard: started by LoginActivity with an explicit Intent -->
         <activity
-            android:name=".MainActivity"
+            android:name=".DashboardActivity"
             android:exported="false" />
 
         <activity
             android:name=".ProductsActivity"
             android:exported="false"
             android:label="@string/module_products"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName=".DashboardActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".CustomersActivity"
             android:exported="false"
             android:label="@string/module_customers"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName=".DashboardActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".SaleActivity"
             android:exported="false"
             android:label="@string/module_sale"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName=".DashboardActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".PurchaseActivity"
             android:exported="false"
             android:label="@string/module_purchase"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName=".DashboardActivity"
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ReportsActivity"
             android:exported="false"
             android:label="@string/module_reports"
-            android:parentActivityName=".MainActivity"
+            android:parentActivityName=".DashboardActivity"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/menu_settings"
+            android:parentActivityName=".DashboardActivity" />
+
+        <activity
+            android:name=".HelpActivity"
+            android:exported="false"
+            android:label="@string/menu_help"
+            android:parentActivityName=".DashboardActivity" />
+
+        <activity
+            android:name=".ShopLocationActivity"
+            android:exported="false"
+            android:label="@string/menu_shop_location"
+            android:parentActivityName=".DashboardActivity" />
+
     </application>
 
 </manifest>

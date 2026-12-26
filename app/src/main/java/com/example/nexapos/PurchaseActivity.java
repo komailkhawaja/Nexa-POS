@@ -37,6 +37,7 @@ public class PurchaseActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_purchase);
+        applyCurrency(findViewById(android.R.id.content));
         getWindow().setStatusBarColor(getColor(R.color.nexa_forest_dark));
 
         productSpinner = findViewById(R.id.spPurchaseProduct);
@@ -68,6 +69,18 @@ public class PurchaseActivity extends AppCompatActivity {
         updateSelectedProduct(false);
     }
 
+    // Puts the saved currency symbol before every price box.
+    private void applyCurrency(View view) {
+        if (view instanceof com.google.android.material.textfield.TextInputLayout) {
+            com.google.android.material.textfield.TextInputLayout box =
+                    (com.google.android.material.textfield.TextInputLayout) view;
+            if (box.getPrefixText() != null) box.setPrefixText(AppSettings.currency(this));
+        } else if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) applyCurrency(group.getChildAt(i));
+        }
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -75,7 +88,7 @@ public class PurchaseActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        api.get("products.php", new ApiClient.Callback() {
+        api.getProducts(new ApiClient.Callback() {
             @Override
             public void onResponse(String body) {
                 if (isFinishing() || isDestroyed()) return;

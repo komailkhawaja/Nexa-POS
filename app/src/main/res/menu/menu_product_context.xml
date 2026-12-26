@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Context menu shown when a product row is long-pressed -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/ctx_delete_product"
+        android:title="@string/menu_delete_product" />
+    <item
+        android:id="@+id/ctx_show_details"
+        android:title="@string/menu_show_details" />
+</menu>

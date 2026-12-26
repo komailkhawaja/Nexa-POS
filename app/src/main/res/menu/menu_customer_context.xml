@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Context menu shown when a customer row is long-pressed -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/ctx_call_customer"
+        android:title="@string/menu_call_customer" />
+</menu>

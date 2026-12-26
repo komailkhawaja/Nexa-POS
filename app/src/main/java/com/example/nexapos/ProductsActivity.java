@@ -1,7 +1,10 @@
 package com.example.nexapos;
 
 import android.os.Bundle;
+import android.view.ContextMenu;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.CheckBox;
 import android.widget.EditText;
@@ -10,6 +13,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.json.JSONException;
@@ -35,6 +39,7 @@ public class ProductsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_products);
+        applyCurrency(findViewById(android.R.id.content));
         getWindow().setStatusBarColor(getColor(R.color.nexa_forest_dark));
 
         nameInput = findViewById(R.id.etProductName);
@@ -54,17 +59,25 @@ public class ProductsActivity extends AppCompatActivity {
         api = new ApiClient(this);
         productAdapter = new ProductAdapter(this, products);
         productList.setAdapter(productAdapter);
-        productList.setOnItemLongClickListener((parent, view, position, id) -> {
-            Product product = productAdapter.getItem(position);
-            if (product == null) return true;
-            deleteProduct(product);
-            return true;
-        });
+        // Long press on a row now opens a context menu (Delete Product / Show Details).
+        registerForContextMenu(productList);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnAddProduct).setOnClickListener(v -> addProduct());
         findViewById(R.id.btnClearProduct).setOnClickListener(v -> clearForm());
         refreshEmptyState();
+    }
+
+    // Puts the saved currency symbol before every price box.
+    private void applyCurrency(View view) {
+        if (view instanceof com.google.android.material.textfield.TextInputLayout) {
+            com.google.android.material.textfield.TextInputLayout box =
+                    (com.google.android.material.textfield.TextInputLayout) view;
+            if (box.getPrefixText() != null) box.setPrefixText(AppSettings.currency(this));
+        } else if (view instanceof android.view.ViewGroup) {
+            android.view.ViewGroup group = (android.view.ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) applyCurrency(group.getChildAt(i));
+        }
     }
 
     @Override
@@ -74,7 +87,7 @@ public class ProductsActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        api.get("products.php", new ApiClient.Callback() {
+        api.getProducts(new ApiClient.Callback() {
             @Override
             public void onResponse(String body) {
                 if (isFinishing() || isDestroyed()) return;
@@ -89,6 +102,47 @@ public class ProductsActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    // ---- Context menu of a product row ----
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v,
+                                    ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        if (v.getId() != R.id.lvProducts) return;
+        getMenuInflater().inflate(R.menu.menu_product_context, menu);
+        // The info tells us which row was long-pressed; use its name as the menu title.
+        AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) menuInfo;
+        Product product = info == null ? null : productAdapter.getItem(info.position);
+        if (product != null) menu.setHeaderTitle(product.getName());
+    }
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        AdapterView.AdapterContextMenuInfo info =
+                (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
+        Product product = info == null ? null : productAdapter.getItem(info.position);
+        if (product == null) return super.onContextItemSelected(item);
+
+        if (item.getItemId() == R.id.ctx_delete_product) {
+            deleteProduct(product); // still calls products.php with action = delete
+            return true;
+        } else if (item.getItemId() == R.id.ctx_show_details) {
+            showProductDetails(product);
+            return true;
+        }
+        return super.onContextItemSelected(item);
+    }
+
+    private void showProductDetails(Product product) {
+        String taxable = getString(product.isTaxable()
+                ? R.string.details_taxable_yes : R.string.details_taxable_no);
+        Toast.makeText(this, getString(R.string.product_details_format,
+                product.getName(), product.getCategory(),
+                MoneyFormatter.format(this, product.getSalePrice()),
+                MoneyFormatter.format(this, product.getPurchasePrice()),
+                product.getQuantity(), taxable), Toast.LENGTH_LONG).show();
     }
 
     private void deleteProduct(Product product) {

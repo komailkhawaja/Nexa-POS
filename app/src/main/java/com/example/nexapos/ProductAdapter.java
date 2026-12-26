@@ -43,7 +43,7 @@ public final class ProductAdapter extends ArrayAdapter<Product> {
         details.setText(productDetails);
         quantity.setText(getContext().getString(R.string.product_quantity_format,
                 product.getQuantity()));
-        int color = product.getQuantity() < 5
+        int color = product.getQuantity() <= AppSettings.lowStock(getContext())
                 ? R.color.nexa_danger
                 : R.color.nexa_forest;
         quantity.setTextColor(ContextCompat.getColor(getContext(), color));

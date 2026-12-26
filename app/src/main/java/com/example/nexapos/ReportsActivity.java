@@ -1,27 +1,26 @@
 package com.example.nexapos;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.ListView;
-import android.widget.Spinner;
-import android.widget.TextView;
+import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.PopupMenu;
+import androidx.fragment.app.Fragment;
 
-import org.json.JSONException;
-
-import java.util.ArrayList;
-
+/**
+ * Reports screen. The three buttons swap SalesReportFragment, PurchaseReportFragment
+ * and StockReportFragment into one container with a FragmentTransaction.
+ */
 public class ReportsActivity extends AppCompatActivity {
-    private Spinner reportSpinner;
-    private ListView reportList;
-    private TextView emptyList;
-    private TextView totalLabel;
-    private TextView totalAmount;
-    private ArrayAdapter<String> reportAdapter;
-    private ApiClient api;
+
+    private static final String KEY_REPORT = "current_report";
+    private static final int REPORT_SALES = 0;
+    private static final int REPORT_PURCHASE = 1;
+    private static final int REPORT_STOCK = 2;
+
+    private int currentReport = REPORT_SALES;
+    private Button[] tabButtons;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,123 +28,79 @@ public class ReportsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_reports);
         getWindow().setStatusBarColor(getColor(R.color.nexa_forest_dark));
 
-        api = new ApiClient(this);
-        reportSpinner = findViewById(R.id.spReportType);
-        reportList = findViewById(R.id.lvReportRows);
-        emptyList = findViewById(R.id.tvEmptyReports);
-        totalLabel = findViewById(R.id.tvReportTotalLabel);
-        totalAmount = findViewById(R.id.tvReportTotal);
-
-        ArrayAdapter<CharSequence> reportTypes = ArrayAdapter.createFromResource(
-                this, R.array.report_types, android.R.layout.simple_spinner_item);
-        reportTypes.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        reportSpinner.setAdapter(reportTypes);
-        reportAdapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1,
-                new ArrayList<>());
-        reportList.setAdapter(reportAdapter);
-        reportSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> parent, View view,
-                                                  int position, long id) {
-                refreshReport(position);
-            }
-            @Override public void onNothingSelected(AdapterView<?> parent) { }
-        });
+        tabButtons = new Button[]{
+                findViewById(R.id.btnReportSales),
+                findViewById(R.id.btnReportPurchase),
+                findViewById(R.id.btnReportStock)
+        };
+        tabButtons[REPORT_SALES].setOnClickListener(v -> showReport(REPORT_SALES));
+        tabButtons[REPORT_PURCHASE].setOnClickListener(v -> showReport(REPORT_PURCHASE));
+        tabButtons[REPORT_STOCK].setOnClickListener(v -> showReport(REPORT_STOCK));
+        findViewById(R.id.btnSortReport).setOnClickListener(v -> showSortMenu(v));
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
-    }
 
-    @Override
-    protected void onResume() {
-        super.onResume();
-        if (reportSpinner != null) refreshReport(reportSpinner.getSelectedItemPosition());
-    }
-
-    private void refreshReport(int position) {
-        if (position == 0) {
-            api.get("sales.php", new ReportCallback(position) {
-                @Override
-                void show(String body) throws JSONException {
-                    ArrayList<SaleRecord> sales = SaleRecord.listFromJson(body);
-                    ArrayList<String> rows = new ArrayList<>();
-                    double total = 0;
-                    for (SaleRecord sale : sales) {
-                        rows.add(getString(R.string.sale_record_format,
-                                sale.getDateTime(), sale.getCustomerName(), sale.getQuantity(),
-                                sale.getProductName(), sale.getDiscount(),
-                                sale.getPaymentMethod(),
-                                MoneyFormatter.format(ReportsActivity.this, sale.getTotal())));
-                        total += sale.getTotal();
-                    }
-                    showRows(rows, R.string.report_sales_total, total);
-                }
-            });
-        } else if (position == 1) {
-            api.get("purchases.php", new ReportCallback(position) {
-                @Override
-                void show(String body) throws JSONException {
-                    ArrayList<PurchaseRecord> purchases = PurchaseRecord.listFromJson(body);
-                    ArrayList<String> rows = new ArrayList<>();
-                    double total = 0;
-                    for (PurchaseRecord purchase : purchases) {
-                        rows.add(getString(R.string.purchase_record_format,
-                                purchase.getDateTime(), purchase.getQuantity(),
-                                purchase.getProductName(), purchase.getPaymentStatus(),
-                                MoneyFormatter.format(ReportsActivity.this,
-                                        purchase.getTotal())));
-                        total += purchase.getTotal();
-                    }
-                    showRows(rows, R.string.report_purchases_total, total);
-                }
-            });
+        if (savedInstanceState != null) {
+            // After a rotation: remember which report was open.
+            currentReport = savedInstanceState.getInt(KEY_REPORT, REPORT_SALES);
+        }
+        if (getSupportFragmentManager().findFragmentById(R.id.reportContainer) == null) {
+            showReport(currentReport); // Sales first on a fresh start
         } else {
-            api.get("products.php", new ReportCallback(position) {
-                @Override
-                void show(String body) throws JSONException {
-                    ArrayList<Product> products = Product.listFromJson(body);
-                    ArrayList<String> rows = new ArrayList<>();
-                    double total = 0;
-                    for (Product product : products) {
-                        rows.add(getString(R.string.stock_report_row, product.getName(),
-                                product.getCategory(), product.getQuantity(),
-                                MoneyFormatter.format(ReportsActivity.this,
-                                        product.getPurchasePrice())));
-                        total += product.getQuantity() * product.getPurchasePrice();
-                    }
-                    showRows(rows, R.string.report_stock_total, total);
-                }
-            });
+            highlightTab(currentReport); // Android already restored the fragment itself
         }
     }
 
-    private void showRows(ArrayList<String> rows, int labelResource, double total) {
-        totalLabel.setText(labelResource);
-        totalAmount.setText(MoneyFormatter.format(this, total));
-        reportAdapter.clear();
-        reportAdapter.addAll(rows);
-        reportAdapter.notifyDataSetChanged();
-        boolean empty = rows.isEmpty();
-        reportList.setVisibility(empty ? View.GONE : View.VISIBLE);
-        emptyList.setVisibility(empty ? View.VISIBLE : View.GONE);
+    // Called before the screen is rotated: save the open report.
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(KEY_REPORT, currentReport);
     }
 
-    // Ignores a late reply if the user has already picked another report.
-    private abstract class ReportCallback implements ApiClient.Callback {
-        private final int position;
-
-        ReportCallback(int position) {
-            this.position = position;
+    private void showReport(int report) {
+        Fragment fragment;
+        if (report == REPORT_PURCHASE) {
+            fragment = new PurchaseReportFragment();
+        } else if (report == REPORT_STOCK) {
+            fragment = new StockReportFragment();
+        } else {
+            fragment = new SalesReportFragment();
         }
+        // No addToBackStack(): Back from Reports returns to the Dashboard.
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.reportContainer, fragment)
+                .commit();
+        currentReport = report;
+        highlightTab(report);
+    }
 
-        abstract void show(String body) throws JSONException;
+    // The selected button is dark green, the others light green.
+    private void highlightTab(int selected) {
+        for (int i = 0; i < tabButtons.length; i++) {
+            boolean isSelected = i == selected;
+            tabButtons[i].setBackgroundTintList(ColorStateList.valueOf(getColor(
+                    isSelected ? R.color.nexa_forest : R.color.nexa_surface_green)));
+            tabButtons[i].setTextColor(getColor(
+                    isSelected ? R.color.nexa_white : R.color.nexa_forest));
+        }
+    }
 
-        @Override
-        public void onResponse(String body) {
-            if (isFinishing() || isDestroyed()) return;
-            if (reportSpinner.getSelectedItemPosition() != position) return;
-            try {
-                show(body);
-            } catch (JSONException exception) {
-                api.showBadResponse();
+    private void showSortMenu(android.view.View anchor) {
+        PopupMenu popup = new PopupMenu(this, anchor);
+        popup.getMenuInflater().inflate(R.menu.menu_report_sort, popup.getMenu());
+        popup.setOnMenuItemClickListener(item -> {
+            // Ask the fragment that is on screen right now.
+            Fragment visible = getSupportFragmentManager()
+                    .findFragmentById(R.id.reportContainer);
+            if (!(visible instanceof BaseReportFragment)) return true;
+            BaseReportFragment<?> report = (BaseReportFragment<?>) visible;
+            if (item.getItemId() == R.id.sort_by_name) {
+                report.sortByName();
+            } else if (item.getItemId() == R.id.sort_by_amount) {
+                report.sortByAmount();
             }
-        }
+            return true;
+        });
+        popup.show();
     }
 }

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared layout of the three report fragments: total card + list + empty message -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/NexaCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_horizontal_padding"
+        android:layout_marginTop="@dimen/space_10"
+        android:layout_marginEnd="@dimen/screen_horizontal_padding"
+        app:cardBackgroundColor="@color/nexa_forest">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/card_padding">
+            <TextView
+                android:id="@+id/tvReportTotalLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/report_sales_total"
+                android:textColor="@color/nexa_header_soft"
+                android:textSize="@dimen/text_caption"
+                android:textStyle="bold" />
+            <TextView
+                android:id="@+id/tvReportTotal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/zero_currency"
+                android:textColor="@color/nexa_white"
+                android:textSize="@dimen/text_title"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/space_8"
+        android:layout_weight="1"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingEnd="@dimen/screen_horizontal_padding">
+        <ListView
+            android:id="@+id/lvReportRows"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:divider="@color/nexa_line"
+            android:dividerHeight="@dimen/list_divider_height" />
+        <TextView
+            android:id="@+id/tvEmptyReports"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:padding="@dimen/space_24"
+            android:text="@string/reports_empty"
+            android:textColor="@color/nexa_text_muted"
+            android:textSize="@dimen/text_body" />
+    </FrameLayout>
+</LinearLayout>

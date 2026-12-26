@@ -4,13 +4,17 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.content.ActivityNotFoundException;
+import android.view.ContextMenu;
+import android.view.MenuItem;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import org.json.JSONException;
@@ -68,11 +72,9 @@ public class CustomersActivity extends AppCompatActivity {
                         customer.getName()), Toast.LENGTH_SHORT).show();
             }
         });
-        customerList.setOnItemLongClickListener((parent, view, position, id) -> {
-            Customer customer = customerAdapter.getItem(position);
-            if (customer != null) callCustomer(customer);
-            return true;
-        });
+        // Long press opens a context menu (Call Customer). A normal tap still selects
+        // the customer when this screen was opened from the Sale screen.
+        registerForContextMenu(customerList);
 
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.btnAddCustomer).setOnClickListener(v -> addCustomer());
@@ -168,6 +170,31 @@ public class CustomersActivity extends AppCompatActivity {
         addressInput.setText("");
         typeGroup.check(R.id.rbRetail);
         nameInput.requestFocus();
+    }
+
+    // ---- Context menu of a customer row ----
+
+    @Override
+    public void onCreateContextMenu(ContextMenu menu, View v,
+                                    ContextMenu.ContextMenuInfo menuInfo) {
+        super.onCreateContextMenu(menu, v, menuInfo);
+        if (v.getId() != R.id.lvCustomers) return;
+        getMenuInflater().inflate(R.menu.menu_customer_context, menu);
+        AdapterView.AdapterContextMenuInfo info = (AdapterView.AdapterContextMenuInfo) menuInfo;
+        Customer customer = info == null ? null : customerAdapter.getItem(info.position);
+        if (customer != null) menu.setHeaderTitle(customer.getName());
+    }
+
+    @Override
+    public boolean onContextItemSelected(@NonNull MenuItem item) {
+        AdapterView.AdapterContextMenuInfo info =
+                (AdapterView.AdapterContextMenuInfo) item.getMenuInfo();
+        Customer customer = info == null ? null : customerAdapter.getItem(info.position);
+        if (customer != null && item.getItemId() == R.id.ctx_call_customer) {
+            callCustomer(customer); // opens the dialer
+            return true;
+        }
+        return super.onContextItemSelected(item);
     }
 
     private void callCustomer(Customer customer) {

@@ -62,11 +62,24 @@ public final class ApiClient {
     }
 
     public void get(String endpoint, Callback callback) {
-        request("GET", endpoint, null, callback);
+        request("GET", endpoint, null, callback, false);
+    }
+
+    /** GET products.php; if the server cannot be reached, answer from SQLite. */
+    public void getProducts(Callback callback) {
+        request("GET", "products.php", null, new Callback() {
+            @Override
+            public void onResponse(String body) { callback.onResponse(body); }
+            @Override
+            public void onFailure() {
+                Toast.makeText(appContext, "Offline: showing saved products", Toast.LENGTH_SHORT).show();
+                callback.onResponse(new DbHelper(appContext).productsAsJson());
+            }
+        }, true);
     }
 
     public void post(String endpoint, Map<String, String> params, Callback callback) {
-        request("POST", endpoint, params, callback);
+        request("POST", endpoint, params, callback, false);
     }
 
     public void showConnectionError() {
@@ -82,7 +95,7 @@ public final class ApiClient {
     }
 
     private void request(String method, String endpoint, Map<String, String> params,
-                         Callback callback) {
+                         Callback callback, boolean quiet) {
         new Thread(() -> {
             HttpURLConnection connection = null;
             try {
@@ -106,10 +119,21 @@ public final class ApiClient {
                     throw new IOException("HTTP " + connection.getResponseCode());
                 }
                 String text = readAll(connection.getInputStream());
+                if ("GET".equals(method) && "products.php".equals(endpoint)) {
+                    try {
+                        new DbHelper(appContext).replaceProducts(Product.listFromJson(text));
+                    } catch (org.json.JSONException ignored) {
+                        // the screen reports the bad reply
+                    }
+                }
                 MAIN.post(() -> callback.onResponse(text));
             } catch (IOException exception) {
                 MAIN.post(() -> {
-                    showConnectionError();
+                    if ("POST".equals(method)) {
+                        Toast.makeText(appContext, "Server needed", Toast.LENGTH_SHORT).show();
+                    } else if (!quiet) {
+                        showConnectionError();
+                    }
                     callback.onFailure();
                 });
             } finally {

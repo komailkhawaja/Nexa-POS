@@ -87,7 +87,7 @@ public class LoginActivity extends AppCompatActivity {
             saveRememberChoice(username);
 
             // Explicit Intent: we name the target class ourselves.
-            Intent intent = new Intent(this, MainActivity.class);
+            Intent intent = new Intent(this, DashboardActivity.class);
             intent.putExtra(EXTRA_USERNAME, username);
             startActivity(intent);
             finish(); // remove the login screen so Back does not return to it

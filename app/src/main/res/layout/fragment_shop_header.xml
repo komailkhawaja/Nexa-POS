@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layout of ShopHeaderFragment: shop name on the left, today's date on the right -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/nexa_forest_dark"
+    android:gravity="center_vertical"
+    android:minHeight="@dimen/list_header_height"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/toolbar_side_padding"
+    android:paddingTop="@dimen/space_8"
+    android:paddingEnd="@dimen/toolbar_side_padding"
+    android:paddingBottom="@dimen/space_8">
+
+    <TextView
+        android:id="@+id/tvShopName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:singleLine="true"
+        android:textColor="@color/nexa_white"
+        android:textSize="@dimen/text_body"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvShopDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/space_12"
+        android:textColor="@color/nexa_header_soft"
+        android:textSize="@dimen/text_caption" />
+</LinearLayout>

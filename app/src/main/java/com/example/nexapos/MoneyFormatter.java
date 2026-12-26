@@ -8,7 +8,6 @@ public final class MoneyFormatter {
     private MoneyFormatter() { }
 
     public static String format(Context context, double amount) {
-        return String.format(Locale.getDefault(),
-                context.getString(R.string.currency_format), amount);
+        return AppSettings.currency(context) + String.format(Locale.getDefault(), " %,.2f", amount);
     }
 }

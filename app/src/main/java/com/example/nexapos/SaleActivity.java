@@ -66,7 +66,7 @@ public class SaleActivity extends AppCompatActivity {
                 position -> updateSelectedProduct()));
 
         paymentGroup.check(R.id.rbPaymentCash);
-        discountSeekBar.setMax(50);
+        discountSeekBar.setMax(100);
         discountSeekBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
@@ -76,6 +76,7 @@ public class SaleActivity extends AppCompatActivity {
             @Override public void onStartTrackingTouch(SeekBar seekBar) { }
             @Override public void onStopTrackingTouch(SeekBar seekBar) { }
         });
+        if (savedInstanceState == null) discountSeekBar.setProgress(AppSettings.discount(this));
         quantityInput.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -107,7 +108,7 @@ public class SaleActivity extends AppCompatActivity {
     }
 
     private void loadProducts() {
-        api.get("products.php", new ApiClient.Callback() {
+        api.getProducts(new ApiClient.Callback() {
             @Override
             public void onResponse(String body) {
                 if (isFinishing() || isDestroyed()) return;
@@ -255,7 +256,7 @@ public class SaleActivity extends AppCompatActivity {
                         showToast(result.message + " · "
                                 + MoneyFormatter.format(SaleActivity.this, total));
                         quantityInput.setText("");
-                        discountSeekBar.setProgress(0);
+                        discountSeekBar.setProgress(AppSettings.discount(SaleActivity.this));
                         updateTotal();
                     } else {
                         showToast(result.message);

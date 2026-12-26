@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.Locale;
 
 public final class SaleRecord {
+    private final int id;
     private final String productName;
     private final String customerName;
     private final int quantity;
@@ -17,8 +18,9 @@ public final class SaleRecord {
     private final String paymentMethod;
     private final String dateTime;
 
-    public SaleRecord(String productName, String customerName, int quantity, double price,
+    public SaleRecord(int id, String productName, String customerName, int quantity, double price,
                       int discount, double total, String paymentMethod, String dateTime) {
+        this.id = id;
         this.productName = productName;
         this.customerName = customerName;
         this.quantity = quantity;
@@ -29,6 +31,7 @@ public final class SaleRecord {
         this.dateTime = dateTime;
     }
 
+    public int getId() { return id; }
     public String getProductName() { return productName; }
     public String getCustomerName() { return customerName; }
     public int getQuantity() { return quantity; }
@@ -51,7 +54,7 @@ public final class SaleRecord {
         ArrayList<SaleRecord> list = new ArrayList<>();
         for (int i = 0; i < array.length(); i++) {
             JSONObject json = array.getJSONObject(i);
-            list.add(new SaleRecord(json.optString("product_name"),
+            list.add(new SaleRecord(json.optInt("id"), json.optString("product_name"),
                     json.optString("customer_name"), json.optInt("quantity"),
                     json.optDouble("price", 0), json.optInt("discount"),
                     json.optDouble("total", 0), json.optString("payment_method"),
