@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # NexaPOS – Point of Sale Management System
 
 NexaPOS is an Android-based Point of Sale (POS) management application designed to simplify daily shop operations. It provides an integrated platform for managing products, customers, sales, purchases, inventory, reports, staff access, and shop information.
@@ -135,3 +136,5 @@ For a physical Android device, use your computer's local network IP address.
 **Data Format:** JSON
 
 NexaPOS is designed to provide a simple and organized solution for everyday point-of-sale and shop management operations.
+
+>>>>>>> 7d81061a22734a4f757ea3ce3046c84d7d8d1e43
