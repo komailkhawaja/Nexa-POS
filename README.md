@@ -136,5 +136,6 @@ For a physical Android device, use your computer's local network IP address.
 **Data Format:** JSON
 
 NexaPOS is designed to provide a simple and organized solution for everyday point-of-sale and shop management operations.
+=======
 
 >>>>>>> 7d81061a22734a4f757ea3ce3046c84d7d8d1e43
